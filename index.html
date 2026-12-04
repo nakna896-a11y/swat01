@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор жизни</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Здесь рисуется 3D -->
+  <canvas id="game"></canvas>
+
+  <!-- Экран 1: выбор жизни -->
+  <section id="start-screen" class="screen">
+    <h1>Симулятор жизни</h1>
+    <p>Выбери, с чего начнётся твоя история</p>
+    <div class="cards">
+      <button class="card" data-life="poor">
+        <span class="icon">🛏️</span>
+        <b>Нищая жизнь</b>
+        <span>Комната в общаге</span>
+        <em>500 $</em>
+      </button>
+      <button class="card" data-life="middle">
+        <span class="icon">🏢</span>
+        <b>Средний достаток</b>
+        <span>Съёмная квартира</span>
+        <em>15 000 $</em>
+      </button>
+      <button class="card" data-life="rich">
+        <span class="icon">🏰</span>
+        <b>Богатая жизнь</b>
+        <span>Особняк</span>
+        <em>1 000 000 $</em>
+      </button>
+    </div>
+  </section>
+
+  <!-- Экран 2: внешность -->
+  <aside id="editor" class="hidden">
+    <h2>Внешность</h2>
+    <div id="options"></div>
+    <div class="row">
+      <button id="view-body" class="small active">В полный рост</button>
+      <button id="view-face" class="small">Лицо крупно</button>
+    </div>
+    <button id="random" class="small wide">🎲 Случайная внешность</button>
+    <button id="play" class="big">Начать жизнь ▶</button>
+    <button id="back" class="small wide">◀ Назад</button>
+  </aside>
+  <div id="drag-hint" class="hint hidden">Зажми мышку и крути девушку • колёсико — приблизить</div>
+
+  <!-- Экран 3: игра -->
+  <div id="hud" class="hidden">
+    <div class="info">
+      <b id="hud-place"></b>
+      <span id="hud-life"></span>
+      <span id="hud-money"></span>
+    </div>
+    <div class="buttons">
+      <button id="edit-again" class="small">Внешность</button>
+      <button id="restart" class="small">Начать заново</button>
+    </div>
+    <div class="hint">WASD или стрелки — ходить • Shift — бежать • мышка — крутить камеру • колёсико — зум</div>
+  </div>
+
+  <div id="error" class="hidden">Не загрузилась 3D-библиотека. Проверь интернет и обнови страницу.</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
